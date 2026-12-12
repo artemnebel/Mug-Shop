@@ -1,0 +1,18 @@
+<%-- Admin header. The including page sets adminPage to highlight the current link. --%>
+<a class="visually-hidden-focusable" href="#main">Skip to content</a>
+<header class="admin-nav">
+  <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3 py-3">
+    <a class="brand" href="${ctx}/admin">Mug <span>Shop</span> <span class="admin-tag">Admin</span></a>
+    <nav class="d-flex flex-wrap align-items-center gap-3 gap-lg-4" aria-label="Admin">
+      <a href="${ctx}/admin" class="${adminPage == 'dashboard' ? 'active' : ''}">Dashboard</a>
+      <a href="${ctx}/product_create" class="${adminPage == 'create' ? 'active' : ''}">Create</a>
+      <a href="${ctx}/product_read" class="${adminPage == 'read' ? 'active' : ''}">Read</a>
+      <a href="${ctx}/product_update" class="${adminPage == 'update' ? 'active' : ''}">Update</a>
+      <a href="${ctx}/product_delete" class="${adminPage == 'delete' ? 'active' : ''}">Delete</a>
+      <a href="${ctx}/shop">View shop &rarr;</a>
+      <form method="post" action="${ctx}/logout" class="m-0">
+        <button class="btn btn-sm btn-outline-light" type="submit">Log out</button>
+      </form>
+    </nav>
+  </div>
+</header>

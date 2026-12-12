@@ -1,0 +1,12 @@
+<%-- Validation errors (request attribute "errors") and success messages ("message"). --%>
+<c:if test="${not empty errors}">
+  <div class="alert alert-danger" role="alert">
+    <strong>Please check the following:</strong>
+    <ul class="mb-0 mt-1">
+      <c:forEach var="err" items="${errors}"><li><c:out value="${err}"/></li></c:forEach>
+    </ul>
+  </div>
+</c:if>
+<c:if test="${not empty message}">
+  <div class="alert alert-success" role="status"><c:out value="${message}"/></div>
+</c:if>

@@ -1,0 +1,62 @@
+<%-- Product form fields shared by product_create.jsp and product_update.jsp.
+     The including page sets v_name, v_description, v_color, v_size and v_price.
+     Its form must use enctype="multipart/form-data" for the photo upload. --%>
+<div class="row g-3">
+  <div class="col-12">
+    <label class="form-label" for="name">Product name <span class="text-muted-kc small">(product_name)</span></label>
+    <input class="form-control" id="name" name="name" maxlength="60" required value="${fn:escapeXml(v_name)}" placeholder="e.g. Cobalt Wave Mug">
+  </div>
+  <div class="col-12">
+    <label class="form-label" for="description">Description <span class="text-muted-kc small">(product_description)</span></label>
+    <textarea class="form-control" id="description" name="description" rows="3" maxlength="255" required placeholder="What makes this mug special?"><c:out value="${v_description}"/></textarea>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label" for="color">Color <span class="text-muted-kc small">(product_color)</span></label>
+    <input class="form-control" id="color" name="color" list="colorOptions" maxlength="30" required value="${fn:escapeXml(v_color)}" placeholder="Pick or type">
+    <datalist id="colorOptions">
+      <c:forEach var="pc" items="${palette}"><option value="${fn:escapeXml(pc)}"></option></c:forEach>
+    </datalist>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label" for="size">Size in oz <span class="text-muted-kc small">(product_size)</span></label>
+    <input class="form-control" id="size" name="size" type="number" min="1" max="64" step="1" required value="${fn:escapeXml(v_size)}" placeholder="12">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label" for="price">Price <span class="text-muted-kc small">(product_price)</span></label>
+    <div class="input-group">
+      <span class="input-group-text">$</span>
+      <input class="form-control" id="price" name="price" type="number" min="0.01" max="9999.99" step="0.01" required value="${fn:escapeXml(v_price)}" placeholder="19.99">
+    </div>
+  </div>
+  <div class="col-12">
+    <label class="form-label" for="photo">Product photo <span class="text-muted-kc small">(optional)</span></label>
+    <input class="form-control" id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/gif" data-max-bytes="${maxPhotoBytes}">
+    <div class="form-text">
+      JPEG, PNG or GIF, up to 10 MB. It's cropped to a square from the center and resized to 800 &times; 800 pixels.
+      <c:if test="${hasPhoto}">Choosing a file replaces the current photo.</c:if>
+    </div>
+    <c:if test="${hasUploadedPhoto}">
+      <div class="form-check mt-2">
+        <input class="form-check-input" type="checkbox" id="removePhoto" name="removePhoto" value="1">
+        <label class="form-check-label" for="removePhoto">Remove the uploaded photo</label>
+      </div>
+    </c:if>
+  </div>
+</div>
+<p class="form-text mt-3 mb-0">
+  No photo? The shop shows a drawing of the mug instead. Words in the name choose its print: stripe, pinstripe, dot,
+  heart, wave, mountain, galaxy, botanical, sunrise, speckled, gingham, terrazzo, monogram or dipped.
+  Put a phrase in "quotes" to print it on the mug.
+</p>
+<script>
+  (function () {
+    var input = document.getElementById('photo');
+    if (!input) { return; }
+    var max = Number(input.getAttribute('data-max-bytes')) || 10485760;
+    input.addEventListener('change', function () {
+      var file = input.files[0];
+      input.setCustomValidity(file && file.size > max ? 'The photo is too large. The limit is 10 MB.' : '');
+      input.reportValidity();
+    });
+  })();
+</script>

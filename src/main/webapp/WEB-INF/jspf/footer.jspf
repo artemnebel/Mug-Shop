@@ -1,0 +1,6 @@
+<footer class="site-footer mt-5">
+  <div class="container py-4 d-flex flex-wrap justify-content-between gap-2 small">
+    <span>&copy; Mug Shop &middot; Coffee mugs &amp; cups</span>
+    <a href="${ctx}/credits.jsp">Photo credits</a>
+  </div>
+</footer>

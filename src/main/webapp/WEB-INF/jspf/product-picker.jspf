@@ -1,0 +1,19 @@
+<%-- "Choose a product" form (HTTP POST, action=load) shared by product_update.jsp and product_delete.jsp.
+     The including page sets pickerAction to the servlet path. --%>
+<form class="panel p-4 mb-4" method="post" action="${ctx}${pickerAction}">
+  <input type="hidden" name="action" value="load">
+  <div class="row g-3 align-items-end">
+  <div class="col-md-8">
+    <label class="form-label" for="pick">Choose a product</label>
+    <select class="form-select" id="pick" name="id" required>
+      <option value="">Select a product&hellip;</option>
+      <c:forEach var="p" items="${products}">
+        <option value="${p.id}" ${p.id == product.id ? 'selected' : ''}>#${p.id} &middot; <c:out value="${p.name}"/> (<c:out value="${p.color}"/>, ${p.sizeLabel})</option>
+      </c:forEach>
+    </select>
+  </div>
+  <div class="col-md-4">
+    <button class="btn btn-outline-kc w-100" type="submit">Load product</button>
+  </div>
+  </div>
+</form>
